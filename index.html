@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى نوري</title>
+<meta name="description" content="قصيدة حب إلى نوري بتصميم ليلي ساحر مع مؤثرات القمر والنجوم">
+<style>
+    *{box-sizing:border-box}
+    body {
+        margin: 0;
+        font-family: 'Tahoma', sans-serif;
+        background: radial-gradient(circle at center, #0b1a2a, #000);
+        color: white;
+        overflow-x: hidden;
+    }/* النجوم */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+/* القمر */
+.moon {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff, #ddd);
+    box-shadow: 0 0 60px #fff;
+    z-index: 1;
+    animation: floatMoon 6s ease-in-out infinite;
+}
+@keyframes floatMoon {
+    0%,100% { transform: translate(-50%,0); }
+    50% { transform: translate(-50%,10px); }
+}
+
+/* المحتوى */
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    margin: 180px auto 40px;
+    padding: 30px;
+    text-align: center;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+}
+
+h1 {
+    font-size: 42px;
+    color: #ffd700;
+    text-shadow: 0 0 20px #ffd700;
+    margin-bottom: 20px;
+}
+
+.poem-line {
+    opacity: 0;
+    transform: translateY(10px);
+    font-size: 22px;
+    line-height: 2;
+    transition: all 1s ease;
+}
+.poem-line.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* زر */
+.btn {
+    margin-top: 25px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ffd700;
+    color: black;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn:hover {
+    background: white;
+}
+
+/* رسالة سرية */
+.secret {
+    margin-top: 20px;
+    opacity: 0;
+    transition: 1s;
+    font-size: 20px;
+    color: #ffdddd;
+}
+.secret.show {
+    opacity: 1;
+}
+
+footer {
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.6;
+    margin-bottom: 10px;
+}
+
+</style>
+</head>
+<body><div class="stars" id="stars"></div>
+<div class="moon"></div><div class="container">
+    <h1>إلى نوري 🌙</h1><div id="poem">
+    <div class="poem-line">أُحُبُّكِ يا نوري وَأُفرِطُ في حُبّي وَتُبدينَ لي هَجراً عَلى البُعدِ وَالقُربِ</div>
+    <div class="poem-line">شَكَوتُ اليك الشَوقُ سِرّاً وَجَهرَةً وَبُحتُ بِما أَلقاهُ مِن شِدَّةِ الحُبِّ</div>
+    <div class="poem-line">وَلَمّا رَأَيتُ الصَدَّ مِنك وَلَم تَكُوني تَرِقُّ لِشَكواتي شَكَوتُ إِلى رَبّي</div>
+    <div class="poem-line">إِذا كانَ قُربَك يورِثُ حَسرَةً فَلا خَيرَ في قربي ولا خير في حبي</div>
+</div>
+
+<button class="btn" onclick="showSecret()">اضغط هنا</button>
+<div class="secret" id="secret">نوري... رغم كل شيء ما زال قلبي لك ❤️</div>
+
+</div><footer>صُنع بحب</footer><audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b4c1c.mp3" type="audio/mpeg">
+</audio><script>
+    // تشغيل الموسيقى عند أول تفاعل
+    document.body.addEventListener('click', () => {
+        document.getElementById('music').play();
+    }, { once: true });
+
+    // نجوم
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+        let star = document.createElement('div');
+        star.className = 'star';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+        starsContainer.appendChild(star);
+    }
+
+    // ظهور تدريجي للأبيات
+    const lines = document.querySelectorAll('.poem-line');
+    lines.forEach((line, index) => {
+        setTimeout(() => {
+            line.classList.add('show');
+        }, index * 1500);
+    });
+
+    // رسالة سرية
+    function showSecret() {
+        document.getElementById('secret').classList.add('show');
+    }
+</script></body>
+</html>
+
